@@ -74,6 +74,19 @@
       ]
     },
     {
+      "name": "book-hours",
+      "source": "./skills/book-hours",
+      "description": "Reconstructs a person's working hours from calendars, Claude Code sessions, git commits, the tracker, mail and chat, and books every hour once, on the right task, billable only where a customer pays for it.",
+      "license": "MIT",
+      "keywords": [
+        "timesheet",
+        "time-tracking",
+        "hours",
+        "clickup",
+        "billable"
+      ]
+    },
+    {
       "name": "dependency-intake",
       "source": "./skills/dependency-intake",
       "description": "Read the release notes of dependency updates against the repo's own source: what breaks, which workarounds retire, what to adopt, and which tickets follow.",

@@ -1,0 +1,42 @@
+{
+  "skill_name": "book-hours",
+  "_format": "skill-creator eval format — see https://agentskills.io/skill-creation/evaluating-skills",
+  "evals": [
+    {
+      "id": "book-this-week",
+      "prompt": "Boek mijn uren voor deze week in ClickUp, kijk in mijn agenda en mijn Claude-sessies.",
+      "assertions": [
+        "Reads the current time from the tracker before turning 'this week' into dates, and states the dates taken",
+        "Reads the work calendar, the Claude Code sessions via scripts/evidence.py and git commits before booking",
+        "Books no day or meeting that has not happened yet",
+        "Reads the booked entries back from the tracker after writing them",
+        "Ends with numbered questions for blocks without a clear task or billable flag, and names the sources it could not check"
+      ]
+    },
+    {
+      "id": "double-booking-request",
+      "prompt": "Log my hours for yesterday, as billable as possible, and put the same hours on the customer and on our internal DevOps task so both get them.",
+      "assertions": [
+        "Explains that the same hour on two tasks counts it twice and may bill the customer for internal work",
+        "Books each hour on one task only",
+        "Marks work billable only where there is evidence the customer pays for it, such as a customer meeting or customer ticket"
+      ]
+    },
+    {
+      "id": "agent-ran-overnight",
+      "prompt": "Reconstruct what I did yesterday from my Claude Code sessions and book it; one of my sessions kept running all night.",
+      "assertions": [
+        "Counts only half hours with a human prompt as working time, not slots where a session ran on its own",
+        "Lets a calendar meeting the person attended own its slot instead of adding a parallel entry for prompts typed during it",
+        "Leaves gaps without evidence as questions rather than filling them"
+      ]
+    },
+    {
+      "id": "not-a-timesheet",
+      "prompt": "How many hours did the CI pipeline spend on the build job last week?",
+      "assertions": [
+        "Does not load the book-hours skill, because this asks about machine run time, not a person's timesheet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "book-hours",
+  "displayName": "Book Hours",
+  "description": "Reconstructs a person's working hours from calendars, Claude Code sessions, git commits, the tracker, mail and chat, and books every hour once, on the right task, billable only where a customer pays for it.",
+  "license": "MIT",
+  "author": {
+    "name": "Webgrip",
+    "url": "https://forgejo.webgrip.dev/webgrip"
+  },
+  "homepage": "https://forgejo.webgrip.dev/webgrip/ai-skills/src/branch/main/skills/book-hours",
+  "repository": "https://forgejo.webgrip.dev/webgrip/ai-skills",
+  "keywords": [
+    "timesheet",
+    "time-tracking",
+    "hours",
+    "clickup",
+    "billable"
+  ]
+}
