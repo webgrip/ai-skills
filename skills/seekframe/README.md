@@ -30,3 +30,11 @@ checks the skill's commands against the binary when one is on `PATH`, without ne
 
 Pairs with `youtube-upload-kit` (thumbnails, titles, upload) and `devtool-social` (where and how
 to post).
+
+**Install:**
+
+```text
+/plugin install seekframe@ai-skills
+```
+
+or `npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git -s seekframe`.

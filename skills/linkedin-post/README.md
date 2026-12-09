@@ -9,3 +9,11 @@ you paste.
 
 Pairs with `humanize`, which handles the prose. This skill handles where it goes, what it asks
 for, and how it survives the editor.
+
+**Install:**
+
+```text
+/plugin install linkedin-post@ai-skills
+```
+
+or `npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git -s linkedin-post`.

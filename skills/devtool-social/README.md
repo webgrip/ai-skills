@@ -12,3 +12,11 @@ Example prompts: "how do we go viral with these videos?", "turn this explainer i
 "write a hook for our launch".
 
 Pairs with `linkedin-post`, `humanize`, `youtube-upload-kit` and `seekframe`.
+
+**Install:**
+
+```text
+/plugin install devtool-social@ai-skills
+```
+
+or `npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git -s devtool-social`.

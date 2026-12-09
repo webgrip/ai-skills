@@ -12,3 +12,11 @@ Example prompts: "upload this so a few people can give feedback", "make a thumbn
 test", "why does this get impressions but no clicks?".
 
 Pairs with `seekframe` (making the video) and `devtool-social` (where to post it).
+
+**Install:**
+
+```text
+/plugin install youtube-upload-kit@ai-skills
+```
+
+or `npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git -s youtube-upload-kit`.
