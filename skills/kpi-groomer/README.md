@@ -46,5 +46,8 @@ Fill in and place per the layering above:
 
 ## Install
 
-Claude Code (marketplace): `/plugin install kpi-groomer`. Other agents: copy this
-directory; `SKILL.md` is the entry point.
+```text
+/plugin install kpi-groomer@ai-skills
+```
+
+Other agents: copy this directory; `SKILL.md` is the entry point.

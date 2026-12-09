@@ -25,6 +25,12 @@ every downstream.
 
 **Claude Code plugin** — wires the webgrip `vikunja` MCP server for you:
 
+```text
+/plugin install product-owner@ai-skills
+```
+
+or, in settings:
+
 ```json
 // .claude/settings.json
 "enabledPlugins": { "product-owner@ai-skills": true }

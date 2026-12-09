@@ -16,6 +16,13 @@ organisation-free.
 
 Install it next to `product-owner`:
 
+```text
+/plugin install product-owner@ai-skills
+/plugin install product-owner-contract@ai-skills
+```
+
+or, in settings:
+
 ```json
 "enabledPlugins": { "product-owner@ai-skills": true, "product-owner-contract@ai-skills": true }
 ```
