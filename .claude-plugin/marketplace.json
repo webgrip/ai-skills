@@ -210,7 +210,7 @@
     {
       "name": "harvest-knowledge",
       "source": "./skills/harvest-knowledge",
-      "description": "Mine durable, reusable knowledge out of Claude conversation threads with a three-phase workflow — distill each thread into a self-contained digest, consolidate many digests into one deduplicated truth-checked knowledge set, then synthesize repo docs, CLAUDE.md rules, new-skill candidates, and memory updates from it.",
+      "description": "Mine finished and live Claude Code sessions for durable knowledge and land it in the repository as reviewed docs, checks, skills and rules: rank the transcript archive without a model call, export what the person typed plus a masked tool-call skeleton, distill each session into a digest whose quotes a script verifies, reconcile it with what the repo already says, and write only after an approved plan.",
       "license": "MIT",
       "keywords": [
         "knowledge-management",
@@ -219,7 +219,10 @@
         "context-distillation",
         "skills",
         "memory",
-        "retrospective"
+        "retrospective",
+        "transcripts",
+        "session-archive",
+        "evidence"
       ]
     },
     {

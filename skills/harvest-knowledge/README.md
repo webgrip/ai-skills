@@ -1,27 +1,28 @@
 # harvest-knowledge
 
-A Claude skill that turns finished conversation threads into **durable repo knowledge** —
-docs, CLAUDE.md rules, new skills, and memory — instead of letting the learnings evaporate
-when the context closes. Three tuned prompts, each run in a deliberately separate context:
+A skill that turns Claude Code sessions, the one you are in and the ones that already ended,
+into **reviewed repository knowledge**: docs, checks, skills and rules, instead of letting the
+learnings disappear when the context closes or the transcript is deleted.
 
-1. **Distill** — at the end of a working thread, extract one self-contained, uniformly
-   structured digest: facts, gotchas (with causes), decisions and their trade-offs, reusable
-   procedures, verbatim commands/paths, and your explicit preferences — each item tagged
-   VERIFIED / ASSERTED / OPEN, corrections recorded instead of the original mistakes.
-2. **Consolidate** — in a fresh "integration" thread, merge many digests into one deduplicated
-   knowledge set: confidence-scored, contradictions surfaced (never silently resolved), prunes
-   listed, preferences and TODOs split out. Read-only by contract.
-3. **Synthesize** — in the target repo, inventory what already exists, present an item→action
-   PLAN table, and only after approval fold the knowledge into docs / CLAUDE.md / skills /
-   memory — merging with what's there, never blindly appending, never enshrining guesses.
+1. **Rank** the session archive without calling a model: which sessions held corrections,
+   failures that got fixed, refused actions, and how many tokens each would cost to read.
+2. **Export** two masked layers per session: what the person typed, and a skeleton of what
+   the agent did.
+3. **Distill** each session into a digest of typed items (fact, gotcha, decision, procedure,
+   reference, preference). Every item carries a quote from the transcript.
+4. **Verify** by script: an item whose quote is not in the transcript is deleted, and
+   `VERIFIED` survives only with a tool result as evidence.
+5. **Reconcile** the digests against what the repository already says. The default
+   operation is to do nothing.
+6. **Synthesize** after you approve a plan, on a branch, in the cheapest form that works: a
+   check before a skill, a skill before a doc, a doc before an always-loaded rule.
 
-The phase separation is the design: the distiller sees one thread, the consolidator sees only
-digests, the synthesizer sees only the knowledge set and the repo. That is what keeps the
-result deduplicated and truth-checked instead of a pile of pasted transcripts.
+Nothing is written to agent memory or a shared store. The design and its evidence are in
+[docs/harvest-knowledge.md](../../docs/harvest-knowledge.md).
 
 ## Install
 
-**`npx skills` (recommended — works in every agent, not just Claude):**
+**`npx skills` (recommended; works in every agent, not just Claude):**
 
 ```bash
 npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git -s harvest-knowledge -g
@@ -39,36 +40,42 @@ project's `.claude/skills/` (shared with your team via git) or `~/.claude/skills
 
 **Claude app / claude.ai:** grab `harvest-knowledge.skill` from the
 [latest release](https://forgejo.webgrip.dev/webgrip/ai-skills/releases/latest),
-upload it via Settings → Skills (or attach it in a chat), and hit *Save skill*.
+upload it via Settings → Skills (or attach it in a chat), and hit *Save skill*. The archive
+scripts need a machine that holds the transcripts, so only the live-thread phases work there.
 
 ## Use
 
-- At the end of a productive thread: *"harvest this thread"* / *"distill this conversation
-  into a digest"*
-- For sessions that already ended: *"harvest the last five sessions in this repo"* — each
-  transcript is dumped with `scripts/dump_transcript.py` (subagent reports included) and
-  distilled by its own subagent
-- With digests collected from several threads: *"consolidate these digests"* (paste them into
-  a fresh thread)
-- In the repo, with the knowledge set: *"synthesize this into our docs and skills"*
+- *"Harvest what we learned in this repo this month"*: ranks, exports and distills the
+  finished sessions.
+- *"Harvest this thread"* at the end of a productive session.
+- *"Which prompts do I keep typing?"*: lists skill and command candidates.
+- With digests in hand: *"reconcile these digests with the repo"*, then *"synthesize"*.
 
-## Why
+The scripts need Python 3.9 or newer and nothing else, and make no network calls. To see
+what a harvest would cost before spending anything, from the repository root:
 
-Long working threads routinely produce knowledge worth keeping — the gotcha that cost an hour,
-the decision rationale, the exact command that worked — and almost all of it dies with the
-context window. Ad-hoc "write down what we learned" prompts produce inconsistent, unmergeable
-notes. This skill fixes the pipeline: uniform digests that consolidate cleanly, confidence
-tags so guesses never masquerade as facts, and a plan-approval gate so the repo only absorbs
-what survived verification.
+```bash
+python3 skills/harvest-knowledge/scripts/harvest.py list
+```
+
+## Keep your transcripts long enough
+
+Claude Code deletes session transcripts after `cleanupPeriodDays`, 30 by default. Raise it in
+your settings if you harvest less often than that.
 
 ## Contents
 
-```
+```text
 skills/harvest-knowledge/
-  SKILL.md                  # phase table, contracts, landing map, gotchas
-  prompt-1-distill.md       # the thread-digest prompt (use verbatim)
-  prompt-2-consolidate.md   # the integration-thread prompt (use verbatim)
-  prompt-3-synthesize.md    # the repo-writing prompt (use verbatim)
-  scripts/dump_transcript.py  # JSONL transcript -> compact text dump for finished threads
-  fixtures/transcript.jsonl   # test fixture for the dump script
+  SKILL.md                    phase table, the archive and live procedures, gotchas
+  archive.md                  subcommands, block labels, evidence format, ledger, limits
+  prompt-1-distill.md         the digest prompt (used verbatim)
+  prompt-2-consolidate.md     the reconcile prompt (used verbatim)
+  prompt-3-synthesize.md      the repository-writing prompt (used verbatim)
+  scripts/harvest.py          list, export, repeats, verify, show, current, inventory, mark, decide
+  scripts/transcripts.py      transcript readers: typed layer, skeleton, record lookup
+  scripts/masking.py          credential masking
+  scripts/dump_transcript.py  one session with truncated tool results
+  scripts/correction_patterns.txt  phrases that mark a correction; add your language
+  fixtures/                   transcripts for the tests
 ```

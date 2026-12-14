@@ -1,0 +1,6 @@
+^\s*(no|nope|wrong|stop|wait|nee|fout|wacht|nein|falsch|non)\b
+\b(don't|do not|never|always|from now on|remember|instead of)\b
+\b(niet doen|nooit|altijd|voortaan|onthoud|in plaats van)\b
+\b(i (already )?(told|said)|as i said|again|why did you|why are you)\b
+\b(zei ik|alweer|waarom (heb|doe|deed) je|dat klopt niet)\b
+\b(that is|that's|this is) (wrong|not what|incorrect)\b

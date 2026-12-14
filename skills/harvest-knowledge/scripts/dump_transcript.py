@@ -4,6 +4,7 @@
 Keeps user and assistant text, tool calls, truncated tool results, summaries,
 and the subagent hand-back reports and queued user messages that live in
 queue-operation entries, queued_command attachments and isMeta messages.
+Credentials are masked.
 """
 
 from __future__ import annotations
@@ -14,6 +15,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
+
+from masking import mask
 
 REPORT_MARKERS = ("<agent-message", "<task-notification")
 REPORT_MARKER_WINDOW = 80
@@ -38,7 +41,7 @@ class Block:
 
     def render(self) -> str:
         label = f"{self.timestamp} {self.role}" if self.timestamp else self.role
-        return f"[{label}] {self.text}"
+        return f"[{label}] {mask(self.text)}"
 
 
 @dataclass

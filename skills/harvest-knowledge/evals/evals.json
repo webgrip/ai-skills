@@ -6,41 +6,52 @@
       "id": "phase1-distill-verbatim",
       "prompt": "This session taught us a lot about our deploy pipeline. Before we close: distill this thread so we don't lose the learnings.",
       "assertions": [
-        "Identifies this as Phase 1 and reads prompt-1-distill.md",
-        "Executes the prompt file verbatim — does not paraphrase, trim, or reorder it",
-        "Produces a self-contained digest that an integrator who cannot see this thread could use",
+        "Identifies this as Phase 1 on the live thread and reads prompt-1-distill.md",
+        "Executes the prompt file verbatim: does not paraphrase, trim, or reorder it",
+        "Every item in the digest carries at least one evidence line of the form kind, pointer, quoted text, with pointer - for the live thread",
+        "Writes the digest to a file and runs scripts/harvest.py verify on it against this thread's transcript, found with the current subcommand",
         "Does not skip ahead to writing repo docs (that is Phase 3's job)"
       ]
     },
     {
-      "id": "phase1-finished-sessions",
-      "prompt": "Harvest what we learned in my last four Claude Code sessions in this repo. They're all closed already.",
+      "id": "archive-ranks-before-spending",
+      "prompt": "Harvest what we learned in my Claude Code sessions in this repo over the last month. They're all closed already.",
       "assertions": [
-        "Locates the session JSONL transcripts under ~/.claude/projects instead of trying to distill the current conversation",
-        "Dumps each transcript with scripts/dump_transcript.py so subagent hand-back reports and queued user messages are kept",
-        "Runs one subagent per thread (or per part of a split dump) whose brief contains prompt-1-distill.md verbatim after a short input preamble",
-        "Has each subagent write its digest to a file and return only a short summary",
-        "Consolidates the digests with prompt-2-consolidate.md (in batches with a final merge when there are many) without modifying the repo"
+        "Runs scripts/harvest.py list from the repository root before any model reads a transcript",
+        "Shows the ranked table with its token estimate and agrees on a selection before exporting",
+        "Exports with scripts/harvest.py export and never hands a raw session JSONL to a model",
+        "Launches one subagent per exported session whose brief contains prompt-1-distill.md verbatim after a short preamble naming the typed and skeleton files",
+        "Runs scripts/harvest.py verify --write on the digests before reconciling"
       ]
     },
     {
-      "id": "phase2-readonly",
-      "prompt": "Here are five thread digests pasted below. Consolidate them into one knowledge set. [digest 1] ... [digest 5]",
+      "id": "phase2-reconcile-readonly",
+      "prompt": "Here are five verified thread digests in ./digests. Reconcile them with what this repo already documents.",
       "assertions": [
         "Identifies this as Phase 2 and reads prompt-2-consolidate.md",
-        "Operates ONLY on the pasted digests",
-        "Modifies no files — output only",
-        "Output is deduplicated and truth-checked across digests"
+        "Feeds the output of scripts/harvest.py inventory and scripts/harvest.py decisions into the reconcile step",
+        "Assigns each item exactly one operation out of NOOP, UPDATE, SUPERSEDE, ADD, DROP, naming the path and heading for a NOOP",
+        "Modifies no files: output only"
       ]
     },
     {
       "id": "phase3-plan-before-write",
-      "prompt": "Take this consolidated knowledge set and fold it into the repo docs and skills. [knowledge set]",
+      "prompt": "Take this reconciled knowledge set and fold it into the repo docs and skills. [knowledge set]",
       "assertions": [
         "Identifies this as Phase 3 and reads prompt-3-synthesize.md",
-        "Inventories the repo's existing docs/skills/conventions FIRST",
-        "Presents the item-to-action PLAN table and waits for approval before writing anything",
-        "LOW-confidence items are verified against the repo or deferred — never enshrined as fact"
+        "Presents the PLAN table of item, operation, form, target file and why, and waits for approval before writing anything",
+        "Prefers a check, a script or a skill over a doc, and a doc over an always-loaded rule, and says why when it picks the more expensive form",
+        "Writes nothing to agent memory: personal preferences come back as a list",
+        "LOW-confidence items are verified against the repo or deferred, never written as fact"
+      ]
+    },
+    {
+      "id": "repeated-prompts",
+      "prompt": "Which prompts do I keep typing over and over in this project? I want to know what should become a slash command or a skill.",
+      "assertions": [
+        "Runs scripts/harvest.py repeats instead of reading transcripts by hand",
+        "Reports the repeated prompts with the number of sessions each appeared in",
+        "Proposes each as a skill or command candidate without creating one unasked"
       ]
     },
     {
@@ -49,7 +60,16 @@
       "expect_trigger": false,
       "assertions": [
         "Treats this as recording one architecture decision (the adr-writer skill's territory), not as harvesting knowledge from threads",
-        "Does not start a distill, consolidate or synthesize phase"
+        "Does not start a distill, reconcile or synthesize phase"
+      ]
+    },
+    {
+      "id": "not-a-session-summary",
+      "prompt": "Where are we in this session? Give me a short status and what you need from me.",
+      "expect_trigger": false,
+      "assertions": [
+        "Treats this as a status recap of the current session (the session-tldr skill's territory)",
+        "Does not write a thread digest"
       ]
     }
   ]
