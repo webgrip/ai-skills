@@ -8,13 +8,15 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_COMMON_DIR \
   GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL GIT_CONFIG_GLOBAL
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-export HOME="$work/home" GIT_CONFIG_NOSYSTEM=1 ORG_BOUNDARIES_DIR="$work/home/.config/org-boundaries"
+export GIT_CONFIG_GLOBAL="$work/gitconfig" GIT_CONFIG_NOSYSTEM=1 ORG_BOUNDARIES_DIR="$work/config/org-boundaries"
 export ORG_BOUNDARIES_SCANNER="$scanner"
 mkdir -p "$ORG_BOUNDARIES_DIR"
 git config --global user.name "Pat Example"
 git config --global user.email "pat@acme.example"
 git config --global init.defaultBranch main
 git config --global advice.detachedHead false
+git config --global core.excludesFile /dev/null
+git config --global core.attributesFile /dev/null
 
 printf '%s\n' '# markers of globex, the fictional employer' 'globex' '@globex\.example' \
   '\bsibling estate\b' '\bGBX-[0-9]+\b' '' 'allow:registry\.globex\.example/public/base' \
