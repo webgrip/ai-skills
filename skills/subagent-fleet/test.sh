@@ -5,9 +5,10 @@ SKILL_DIR=$PWD
 WORK=$(mktemp -d)
 SLEEPER=""
 trap '[ -n "$SLEEPER" ] && kill "$SLEEPER" 2>/dev/null; rm -rf "$WORK"' EXIT
-export HOME="$WORK/home" GIT_CONFIG_NOSYSTEM=1
+export GIT_CONFIG_GLOBAL="$WORK/gitconfig" GIT_CONFIG_NOSYSTEM=1
 export GIT_AUTHOR_NAME=fleet GIT_AUTHOR_EMAIL=fleet@example.org GIT_COMMITTER_NAME=fleet GIT_COMMITTER_EMAIL=fleet@example.org
-mkdir -p "$HOME"
+git config --global core.excludesFile /dev/null
+git config --global core.attributesFile /dev/null
 INVENTORY=(python3 -I "$SKILL_DIR/scripts/fleet_inventory.py")
 TRANSCRIPTS=(python3 -I "$SKILL_DIR/scripts/transcript_calls.py" --root "$SKILL_DIR/fixtures/projects")
 
