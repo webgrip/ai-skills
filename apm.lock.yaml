@@ -4,8 +4,8 @@ dependencies:
 - repo_url: webgrip/agent-standards
   name: webgrip-baseline
   host: forgejo.webgrip.dev
-  resolved_commit: a6cbfbaf41bf76aa94f5594abc0fe539ff385f65
-  resolved_ref: v0.7.2
+  resolved_commit: 4137df29a9c60227ac920ce6431ad9e23a109521
+  resolved_ref: v0.8.0
   version: 0.0.0
   virtual_path: packages/baseline
   is_virtual: true
@@ -20,13 +20,13 @@ dependencies:
 - repo_url: webgrip/agent-standards
   name: webgrip-secrets
   host: forgejo.webgrip.dev
-  resolved_commit: a6cbfbaf41bf76aa94f5594abc0fe539ff385f65
-  resolved_ref: v0.7.2
+  resolved_commit: 4137df29a9c60227ac920ce6431ad9e23a109521
+  resolved_ref: v0.8.0
   version: 0.0.0
   virtual_path: packages/secrets
   is_virtual: true
   package_type: apm_package
-  content_hash: sha256:9eeeedf8179a73423fcdc2cd8e1738d5009cdeb73cef87db4830ce2e82e8c5bf
+  content_hash: sha256:b0fe1423e36ebb84648281e3f1ec82e5f15132e78dc7ab460a6e9065b9842296
 - repo_url: webgrip/ai-skills
   name: guard-secrets
   host: forgejo.webgrip.dev
@@ -79,6 +79,8 @@ dependencies:
     .claude/skills/guard-secrets/test.sh: sha256:b5555097b173bf932bc3c9b876f1bdbced34d104c23d309e3b5fdf80166df0c9
     .codex/hooks/guard-secrets/scripts/guard_secrets.py: sha256:2ad09dea1ffacd145b4a8dd8def1913f7f066505663ef47a9d9f178cd62bc6df
   content_hash: sha256:15700620c0a99fa21d7f81b59215a9584e3543d270198ed7fe57cd43564e15e4
+  skill_subset:
+  - '*'
   declared_license: MIT
 - repo_url: webgrip/ai-skills
   name: secrets-levels
@@ -120,6 +122,8 @@ dependencies:
     .claude/skills/secrets-levels/evals/evals.json: sha256:90c5c0c3fc48068d0da20a2416f3620e0d7ba584ea45c4ebfa6c7ad75b1ac40a
     .claude/skills/secrets-levels/reference.md: sha256:9acda08a09b8a3e00497f0e16d97bbbd4939f4976dbfed69710f1fd125c91e41
   content_hash: sha256:fc2fec9a77fadbd41bdceefa67dea4e08f4974dfcf4b81cbc2f8a562e4e86683
+  skill_subset:
+  - '*'
   declared_license: MIT
 deployments:
 - kind: project-relative
