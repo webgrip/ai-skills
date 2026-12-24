@@ -6,6 +6,9 @@ write (next section). Schemas are deferred: `ToolSearch "select:mcp__vikunja__ta
 before calling. Instance operations (deployment, token creation/rotation) belong to the
 instance's ops runbook — the Board contract points there.
 
+Contents: two servers, two surfaces · concept map · HTML description template ·
+pick-up queue · semantics · scripted access · tool catalog.
+
 ## Two servers, two surfaces
 
 | | **npm surface** | **single-file surface** |
@@ -116,6 +119,11 @@ npm surface:
 - `task_create` takes **no labels**: create, read the id from `[ID: n]`, then attach
   each label by **id** (`labels_list {search}` resolves a title to its id). There is no
   create-missing — a label the board lacks stays off; say so instead of creating it.
+- **A list position is not an id.** `labels_list` returns lines like
+  `36. ready (46a758)` followed by `[ID: 28]`. Parse the explicit `[ID: n]` field, never
+  the position — a position used as an id puts the wrong label on the ticket, and one
+  that matches a label you can't see answers 403 and fails the whole bulk call. Read the
+  object back after every write.
 - `task_get` returns description, priority, done state and **label titles, but no
   relations**. A relation write is confirmed only by the tool's own reply; read
   relations back in the web UI.

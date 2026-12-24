@@ -4,8 +4,10 @@
  * Blocks plaintext-secret leaks before the edit/write tool runs:
  *   1. never create decrypted secret artifacts (*.decrypted*, *decrypted~*)
  *   2. a *.sops.yaml / *.sops.yml write must contain SOPS ciphertext (ENC[)
- *   3. best-effort plaintext-secret scan via gitleaks (warns and continues
- *      when gitleaks isn't installed)
+ *   3. gitleaks, on PATH or through mise, scans the new content with the
+ *      repository's own .gitleaks.toml, and only a finding blocks: gitleaks
+ *      missing, timing out or exiting with anything but the findings code
+ *      warns and continues
  * Blocking = throw; a hook failure fails the operation it intercepts and
  * the message surfaces to the model (v2 equivalent of v1's throw / the
  * shell hook's exit-2).
@@ -22,6 +24,21 @@ import { writeFile, rm, mkdir, mkdtemp, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 
 const run = promisify(execFile);
+
+const LEAKS_FOUND_EXIT_CODE = 10;
+const SCAN_TIMEOUT_MS = 30_000;
+const COMPLIANT_PATH =
+  "Reference the value instead of writing it: follow the repo's own secrets convention " +
+  "where it documents one, else keep the value in the vault and read it with an " +
+  "ExternalSecret (SOPS only at the floor), wired by existingSecret/envFromSecret.";
+
+function blocked(message) {
+  return new Error(`BLOCKED: ${message}`);
+}
+
+function warn(message) {
+  console.warn(`guard-secrets: ${message}`);
+}
 
 async function gitleaksPath() {
   try {
@@ -55,6 +72,53 @@ async function repoConfig(file) {
   }
 }
 
+function scanTarget(file, root) {
+  const inRepository = root ? relative(root, resolve(file)) : "";
+  if (inRepository && !inRepository.startsWith("..")) return inRepository;
+  return basename(file) || "content.txt";
+}
+
+async function gitleaksExitCode(gitleaks, file, content) {
+  const { root, config } = await repoConfig(file);
+  const scratch = await mkdtemp(join(tmpdir(), "guard-secrets-"));
+  try {
+    const target = join(scratch, scanTarget(file, root));
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, content);
+    const argv = ["detect", "--no-banner", "--no-git", "--redact", "--exit-code", String(LEAKS_FOUND_EXIT_CODE), "-s", scratch];
+    if (config) argv.push("--config", config);
+    await run(gitleaks, argv, { timeout: SCAN_TIMEOUT_MS });
+    return 0;
+  } catch (error) {
+    if (typeof error?.code === "number") return error.code;
+    throw error;
+  } finally {
+    await rm(scratch, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+async function scanPlaintext(file, content) {
+  const base = basename(file);
+  const gitleaks = await gitleaksPath();
+  if (!gitleaks) {
+    warn("gitleaks not on PATH or in mise; plaintext scan skipped. Pin it in .mise.toml.");
+    return;
+  }
+  let exitCode;
+  try {
+    exitCode = await gitleaksExitCode(gitleaks, file, content);
+  } catch (error) {
+    warn(`gitleaks could not run (${error?.message ?? error}); plaintext scan skipped.`);
+    return;
+  }
+  if (exitCode === LEAKS_FOUND_EXIT_CODE) {
+    throw blocked(`gitleaks flagged a likely plaintext secret in ${base}. ${COMPLIANT_PATH}`);
+  }
+  if (exitCode !== 0) {
+    warn(`gitleaks exited ${exitCode} without a finding; plaintext scan skipped. Run 'gitleaks version' by hand to see why.`);
+  }
+}
+
 export default Plugin.define({
   id: "webgrip.guard-secrets",
   setup: async (ctx) => {
@@ -62,58 +126,24 @@ export default Plugin.define({
       const tool = (input?.tool ?? input?.name ?? "").toLowerCase();
       if (tool !== "edit" && tool !== "write") return;
 
-      // G3-probed on 0.0.0-next-15495: hook input = {tool, sessionID, agent,
-      // assistantMessageID, toolCallID, input}; write args = {path, content}.
       const args = input?.input ?? input?.args ?? {};
       const file = args.path ?? args.filePath ?? args.file_path ?? "";
       const content = args.content ?? args.newString ?? args.new_string ?? "";
       if (!file) return;
       const base = basename(file);
 
-      // 1) Never create decrypted secret artifacts.
       if (/\.decrypted|decrypted~/.test(base)) {
-        throw new Error(
-          `BLOCKED: refusing to write a decrypted secret artifact (${base}). Secrets live only in *.sops.yaml.`,
+        throw blocked(
+          `refusing to write a decrypted secret artifact (${base}). Plaintext secrets never ` +
+            "touch disk: the value stays in the vault, or at the floor in an encrypted *.sops.yaml.",
         );
       }
 
-      // 2) A SOPS file must contain ciphertext, never plaintext.
       if (/\.sops\.ya?ml$/.test(base) && content && !content.includes("ENC[")) {
-        throw new Error(
-          `BLOCKED: ${base} is a SOPS file but the content isn't encrypted. Edit plaintext elsewhere, then 'sops --encrypt'.`,
-        );
+        throw blocked(`${base} is a SOPS file but the content isn't encrypted. Edit plaintext elsewhere, then 'sops --encrypt'.`);
       }
 
-      // 3) Best-effort plaintext-secret scan.
-      if (content) {
-        const gl = await gitleaksPath();
-        if (!gl) {
-          console.warn("guard-secrets: gitleaks not on PATH or in mise; plaintext scan skipped. Pin it in .mise.toml.");
-          return;
-        }
-        const { root, config } = await repoConfig(file);
-        const scratch = await mkdtemp(join(tmpdir(), "guard-secrets-"));
-        try {
-          let rel = root ? relative(root, resolve(file)) : basename(file);
-          if (!rel || rel.startsWith("..")) rel = basename(file) || "content.txt";
-          const target = join(scratch, rel);
-          await mkdir(dirname(target), { recursive: true });
-          await writeFile(target, content);
-          const argv = ["detect", "--no-banner", "--no-git", "--redact", "-s", scratch];
-          if (config) argv.push("--config", config);
-          await run(gl, argv);
-        } catch (err) {
-          if (err?.code === 1) {
-            throw new Error(
-              `BLOCKED: gitleaks flagged a likely plaintext secret in ${base}. Use a SOPS secret + Helm value wiring (existingSecret/envFromSecret).`,
-            );
-          }
-          if (err instanceof Error && err.message.startsWith("BLOCKED:")) throw err;
-          // other environment noise: swallow, mirroring the shell hook's best-effort
-        } finally {
-          await rm(scratch, { recursive: true, force: true }).catch(() => {});
-        }
-      }
+      if (content) await scanPlaintext(file, content);
     });
   },
 });

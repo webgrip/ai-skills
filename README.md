@@ -49,7 +49,7 @@ vendor-neutral layout the cross-tool installers consume, so one command installs
 
 ```bash
 npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git            # interactive
-npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git --all -g   # everything, user-level
+npx skills add https://forgejo.webgrip.dev/webgrip/ai-skills.git -g -y -s '*' -a claude-code -a opencode   # everything, user-level, for the agents you use
 npx skills update -g                                                       # pull latest
 ```
 
@@ -57,10 +57,7 @@ Skills land in `~/.agents/skills/` and are symlinked into each agent's skills di
 (`~/.claude/skills/`, opencode, …). They invoke **unprefixed** — `/domain-language`. Pinning,
 lockfiles, and telemetry opt-out: [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
 
-> **The CLI ships only the SKILL.md trees.** A skill's bundled `hooks/hooks.json`
-> (`guard-secrets`, `skill-usage`) or `.mcp.json` (`product-owner`) is copied but **not**
-> auto-wired — register those by hand in your `settings.json` / `.mcp.json`, or use the plugin
-> route below, which wires them for you.
+> **The CLI copies hooks and MCP config but wires neither.** A skill's `hooks/hooks.json` (`guard-secrets`, `skill-usage`) or `.mcp.json` (`product-owner`) lands in `~/.agents/skills/<name>/` and nothing registers it: the skill looks installed and enforces nothing. Register each hook yourself in `~/.claude/settings.json` with `$HOME/.agents/skills/<name>/…` paths (`${CLAUDE_PLUGIN_ROOT}` exists only under the plugin loader; the snippets are in each skill's README), or take the plugin route below. Either way, prove each hook once in a live session: for `guard-secrets`, write `password: x` to a `*.sops.yaml` file and watch it block.
 
 **Claude Code plugin (only if you need the bundled hooks/MCP wired automatically):**
 
@@ -77,11 +74,7 @@ so one install loads every skill prefixed `webgrip:<skill>`:
 /plugin install webgrip@ai-skills
 ```
 
-That prefix is the point: it lets this estate sit alongside **another estate
-shipping same-named skills** (`adr-writer`, `skillsmith`, …) without the two
-competing to trigger — you get `webgrip:adr-writer` next to the other's
-`adr-writer`, and the agent can tell them apart. It matters because same-named
-skills across estates encode *different org policy*.
+Two estates that ship same-named skills on one machine are solved on that machine, not with prefixes: install both globally through `npx skills`, one source per shared name. Install this estate first with `-s '*'`, then the other with `-s` limited to the names you want from it. The last install of a name wins its folder, and `~/.agents/.skill-lock.json` records which source each name came from. Adding the bundle or per-skill plugins on top loads skills twice; see [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md#one-channel-per-skill-per-machine).
 
 The bundle wires the estate's hooks too — the `guard-secrets` PreToolUse block
 and the `skill-usage` PostToolUse logger, re-declared under `hooks` in the root

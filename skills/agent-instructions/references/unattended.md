@@ -119,8 +119,8 @@ schedules; the `check` job holds no secret, so it can run on every change ([ci.m
 - **Forgejo**: the same split (no secrets for fork heads, secrets for same-repository branches), and
   `pull_request_target` likewise carries the base secrets and a write token
   ([security](https://forgejo.org/docs/latest/user/actions/security-pull-request/)).
-- **Bots and webhook listeners on the forge** (which token may write MR notes, labels and edits;
-  signed, deduplicated webhooks; untrusted text written through the API): the forge-agents skill.
+- **Bots and webhook listeners on the forge**: give each bot the narrowest token that can write its
+  notes and labels, verify and deduplicate webhooks, and write untrusted text through the API.
 
 ## Traps
 
