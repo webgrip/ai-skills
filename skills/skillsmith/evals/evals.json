@@ -45,6 +45,16 @@
       ]
     },
     {
+      "id": "output-rejected-after-evals-pass",
+      "prompt": "Our icon-drawing skill passes all its evals and our reviewer called the icons fine, but the client says they look amateurish. Fix the skill.",
+      "assertions": [
+        "Treats the client's verdict as outranking the passing evals and the review",
+        "Changes the acceptance check so that it rejects the old icons, not only the drawing instructions",
+        "Judges new icons beside a reference with yes/no questions, by someone who did not make them",
+        "Shows the client a few of the hardest icons before redoing the whole set"
+      ]
+    },
+    {
       "id": "route-to-right-home",
       "prompt": "I want the agent to always use conventional commits in this repo. Should that be a skill?",
       "assertions": [
