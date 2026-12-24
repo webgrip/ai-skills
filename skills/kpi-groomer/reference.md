@@ -88,8 +88,7 @@ demonstrate no cause and effect; actionable metrics do.
   every datapoint with the user's email, account ids, a user id and a session id (Claude
   Code sends the email whenever the user is signed in, with no client switch to turn it
   off), and LLM-gateway metrics carry key alias, user and email labels. Drop them in the
-  collector or the scrape config, not in the dashboard — the `agent-platform` skill, where
-  installed, has the collector side.
+  collector or the scrape config, not in the dashboard.
 - **Per-person series live in their own store.** A per-person series that also carries
   `team` shows every member their teammates' numbers through any team-scoped datasource;
   hiding a board does not hide the data. Keep those series in a separate small store that
