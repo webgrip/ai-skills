@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": "v26.15.1"
   },
   "scripts": {
     "build": "tsc --noEmit && vite build && vite build --config vite.harness.config.ts",
@@ -13,11 +13,11 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@modelcontextprotocol/client": "2.4.0",
-    "@modelcontextprotocol/core": "2.4.0",
-    "@modelcontextprotocol/ext-apps": "2.0.4",
-    "@modelcontextprotocol/server": "2.4.0",
-    "preact": "11.2.0",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/core": "2.6.0",
+    "@modelcontextprotocol/ext-apps": "2.2.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "preact": "11.3.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
