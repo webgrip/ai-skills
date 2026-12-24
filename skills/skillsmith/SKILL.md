@@ -153,10 +153,14 @@ levers (`paths`, `context: fork`/`agent`, dynamic bang-backtick shell injection)
   study or replication behind every headline number; the skill carries the replicated size, the headline
   only as motivation. Volatile numbers (prices, limits) go in a dated data file the scripts read.
   → [reference.md](reference.md#research-backed-skills)
+- **Makes something a person will look at, hear or use?** Prove it with a fresh agent on a new case, and
+  accept it against a reference, never on "recognisable" → [reference.md](reference.md#prove-the-output)
 - **Ships a scanner or linter?** A fixture where every rule fires, one where none does, and a
   false-positive pass on real code before release → [reference.md](reference.md#skills-that-ship-a-scanner)
 - **Ships scripts or commands?** Test them on macOS bash 3.2 and inside the CI image, and never depend on
   an install script running again → [reference.md](reference.md#bundled-scripts)
+- **The person rejects the output?** Change the method and the check that passed it, not only the wording.
+  Withhold the skill until they accept a result → [reference.md](reference.md#prove-the-output)
 - **Wraps an expensive operation?** The skill plans, gates read-only and verifies; the human runs the
   mutation → [reference.md](reference.md#skills-that-wrap-risky-operations)
 

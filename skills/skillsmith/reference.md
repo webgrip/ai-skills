@@ -5,6 +5,7 @@ Contents: [Frontmatter fields](#frontmatter-fields) · [Command name & discovery
 · [Measure trigger accuracy & cost](#measure-trigger-accuracy--cost)
 · [Evaluate an installed skill](#evaluate-an-installed-skill)
 · [Eval cases](#eval-cases)
+· [Prove the output](#prove-the-output)
 · [Research-backed skills](#research-backed-skills)
 · [Bundled scripts](#bundled-scripts)
 · [Skills that ship executables](#skills-that-ship-executables)
@@ -183,6 +184,28 @@ quality-only case the trigger probe skips.
  "assertions": ["Handled as the neighbouring skill's task; this skill's procedure is not started"]}
 ```
 
+## Prove the output
+
+Trigger probes and assertions show that a skill fires and that its steps were followed. They do not
+show that the result is good, or that someone without your context can follow it.
+
+**A fresh agent does a whole job.** Give it only the skill, the tools and an input that nobody used
+while writing. Hold back your own notes, settings and earlier results: they hide the gaps. Ask it for
+a log of every sentence that was missing, unclear or wrong, every step done twice, every workaround,
+and the time per step. Each line is an edit to the skill or its tools. Repeat with another fresh agent,
+the next time on an input of a different kind; one kind never shows which kind the skill assumes.
+
+**Accept against a reference.**
+- Put the result beside the original and beside the real thing, at full size, and in use.
+- Write the bar as yes/no questions about what makes it convincing. One no is a reject.
+- "You can tell what it is" is the lowest bar. It says nothing about whether it is good.
+- The judge made nothing and gets no list of doubts.
+- Show the person the hardest case first, before the same method makes the rest.
+
+**The person's verdict outranks the evals.** After a rejection, reopen everything the failed check
+passed, rewrite the check until it rejects the old result, and only then judge a new one. Hold the skill
+back until the person has accepted a result.
+
 ## Research-backed skills
 
 For a skill distilled from an article, a talk or a literature search.
@@ -236,6 +259,10 @@ Scripts run on whatever machine loads the skill, not the one they were written o
   `docker run --rm -v "$PWD":/w -w /w <ci-image> bash -c '<install step>; bash skills/<name>/test.sh'`.
 - **Baseline first.** A local failure is the change's only if main passes: run main's version in a
   clean detached worktree (`git worktree add --detach <dir> origin/main`) before blaming the diff.
+- **Every line a script prints is an instruction to the agent.** A hint such as "move this up" gets
+  followed again and again, away from the right answer. Let the script fix what it can and print what it
+  did with "nothing to do"; ask for a change only when one is needed, and say when to stop.
+- **"Nothing wrong found" covers only what was checked.** Print what the script did not look at.
 - **Clear the host environment a test reads** (editor and terminal variables), so it behaves as in CI.
 
 ## Skills that ship executables
