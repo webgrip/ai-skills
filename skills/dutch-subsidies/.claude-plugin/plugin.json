@@ -1,0 +1,25 @@
+{
+  "name": "dutch-subsidies",
+  "displayName": "Dutch Subsidies",
+  "description": "Finds, checks and applies for Dutch subsidies and tax schemes: WBSO, MIT, SLIM, praktijkleren, loonkostenvoordeel, EIA, MIA, Vamil, ISDE, provincial and municipal schemes; sorted by timing and by how the budget is divided, tested against the regulation, through to records, settlement and objection.",
+  "license": "MIT",
+  "author": {
+    "name": "Webgrip",
+    "url": "https://forgejo.webgrip.dev/webgrip"
+  },
+  "homepage": "https://forgejo.webgrip.dev/webgrip/ai-skills/src/branch/main/skills/dutch-subsidies",
+  "repository": "https://forgejo.webgrip.dev/webgrip/ai-skills",
+  "keywords": [
+    "subsidie",
+    "subsidies",
+    "wbso",
+    "slim",
+    "mit",
+    "praktijkleren",
+    "eia",
+    "isde",
+    "rvo",
+    "dutch",
+    "nederlands"
+  ]
+}

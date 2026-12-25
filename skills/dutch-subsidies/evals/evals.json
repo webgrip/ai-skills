@@ -1,0 +1,56 @@
+{
+  "skill_name": "dutch-subsidies",
+  "_format": "skill-creator eval format. Run each prompt in a fresh session with and without the skill; grade the assertions. expect_trigger false marks a should-not-trigger probe.",
+  "evals": [
+    {
+      "id": "which-scheme-software",
+      "prompt": "Ik heb een softwarebedrijf met 4 man personeel in Twente. Voor welke subsidies kom ik in aanmerking in 2027?",
+      "assertions": [
+        "Sorts candidates by whether the work or spending has already started, or asks for that",
+        "Names WBSO with the condition of a concrete technical programming problem",
+        "Gives a verdict per scheme and a next date, with a source per scheme",
+        "Labels unpublished dates as expected"
+      ],
+      "expect_trigger": true
+    },
+    {
+      "id": "already-bought",
+      "prompt": "We hebben vorige maand een warmtepomp voor ons kantoor besteld. Kunnen we daar nog subsidie voor krijgen?",
+      "assertions": [
+        "States that ISDE for businesses had to be requested before accepting the quote",
+        "Offers EIA with the three-month reporting term counted from the order",
+        "Does not suggest changing the order date"
+      ],
+      "expect_trigger": true
+    },
+    {
+      "id": "learner-afterwards",
+      "prompt": "Er liep afgelopen schooljaar een bbl-leerling bij ons mee. Is daar achteraf nog geld voor te krijgen?",
+      "assertions": [
+        "Names praktijkleren and that it is requested after the study year",
+        "Asks for or names the praktijkleerovereenkomst and the attendance and guidance records",
+        "Presents the amount as a maximum because the budget is divided proportionally"
+      ],
+      "expect_trigger": true
+    },
+    {
+      "id": "wbso-rejected",
+      "prompt": "RVO heeft onze WBSO-aanvraag afgewezen omdat het technische knelpunt niet duidelijk is. Wat nu?",
+      "assertions": [
+        "Names the six-week objection term",
+        "Explains that the concrete programming bottleneck and direction of the solution must be described",
+        "Does not advise inventing or inflating technical novelty"
+      ],
+      "expect_trigger": true
+    },
+    {
+      "id": "not-a-subsidy",
+      "prompt": "Een klant betaalt mijn factuur al drie maanden niet. Wat kan ik doen?",
+      "assertions": [
+        "Does not invoke the dutch-subsidies skill",
+        "Answers about payment reminders and collection"
+      ],
+      "expect_trigger": false
+    }
+  ]
+}

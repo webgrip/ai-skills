@@ -133,6 +133,25 @@
       ]
     },
     {
+      "name": "dutch-subsidies",
+      "source": "./skills/dutch-subsidies",
+      "description": "Finds, checks and applies for Dutch subsidies and tax schemes: WBSO, MIT, SLIM, praktijkleren, loonkostenvoordeel, EIA, MIA, Vamil, ISDE, provincial and municipal schemes; sorted by timing and by how the budget is divided, tested against the regulation, through to records, settlement and objection.",
+      "license": "MIT",
+      "keywords": [
+        "subsidie",
+        "subsidies",
+        "wbso",
+        "slim",
+        "mit",
+        "praktijkleren",
+        "eia",
+        "isde",
+        "rvo",
+        "dutch",
+        "nederlands"
+      ]
+    },
+    {
       "name": "edge-hosting",
       "source": "./skills/edge-hosting",
       "description": "Ships static sites, Workers and private pages on Cloudflare's free edge tier with wrangler: Workers static assets over Pages, routes vs custom domains, www-to-apex redirects, DNS as code, Zero Trust Access gating with expiring per-recipient share links, previews and least-privilege CI tokens, a wrangler config linter and live-site prober, and when another host wins.",
