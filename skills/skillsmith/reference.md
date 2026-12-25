@@ -199,8 +199,12 @@ the next time on an input of a different kind; one kind never shows which kind t
 - Put the result beside the original and beside the real thing, at full size, and in use.
 - Write the bar as yes/no questions about what makes it convincing. One no is a reject.
 - "You can tell what it is" is the lowest bar. It says nothing about whether it is good.
+- "Better than the last version" is progress, not acceptance. Put every angle or state beside the real
+  thing; an earlier round is never the reference.
 - The judge made nothing and gets no list of doubts.
 - Show the person the hardest case first, before the same method makes the rest.
+- Before hand-over, run the finished result on real input, in the conditions where the person will use
+  it. "Untested" may only cover what needs the person, and says what that is.
 
 **The person's verdict outranks the evals.** After a rejection, reopen everything the failed check
 passed, rewrite the check until it rejects the old result, and only then judge a new one. Hold the skill
