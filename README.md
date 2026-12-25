@@ -1,5 +1,7 @@
 # ai-skills
 
+> **This repository is no longer maintained.** The skills stay readable and installable, and get no more changes, fixes or releases.
+
 [![Release](https://forgejo.webgrip.dev/webgrip/ai-skills/actions/workflows/release.yml/badge.svg?branch=main)](https://forgejo.webgrip.dev/webgrip/ai-skills/actions?workflow=release.yml)
 
 Webgrip's open-source Claude skills, shipped as one plugin marketplace hosted on [Forgejo](https://forgejo.webgrip.dev/webgrip/ai-skills). Each skill is its own plugin — install only what you want.
